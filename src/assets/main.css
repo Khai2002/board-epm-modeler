@@ -1,0 +1,128 @@
+@import "@vue-flow/core/dist/style.css";
+@import "@vue-flow/core/dist/theme-default.css";
+@import "@vue-flow/controls/dist/style.css";
+@import "@vue-flow/minimap/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0e0f14;
+  --bg-surface: #16181f;
+  --bg-elevated: #1e2029;
+  --bg-hover: #252733;
+  --border: #2a2d3a;
+  --border-active: #3d4156;
+  --text-primary: #e8eaf0;
+  --text-secondary: #8b90a8;
+  --text-muted: #555870;
+  --accent: #6c8fff;
+  --accent-dim: rgba(108, 143, 255, 0.12);
+  --accent-glow: rgba(108, 143, 255, 0.25);
+
+  /* Cube category colors */
+  --cat-input: #4ade80;
+  --cat-input-dim: rgba(74, 222, 128, 0.12);
+  --cat-integration: #60a5fa;
+  --cat-integration-dim: rgba(96, 165, 250, 0.12);
+  --cat-technical: #a78bfa;
+  --cat-technical-dim: rgba(167, 139, 250, 0.12);
+  --cat-result: #fb923c;
+  --cat-result-dim: rgba(251, 146, 60, 0.12);
+  --cat-reference: #f9a8d4;
+  --cat-reference-dim: rgba(249, 168, 212, 0.12);
+
+  /* Connection type colors */
+  --rel-derives: #6c8fff;
+  --rel-synchronizes: #4ade80;
+  --rel-overrides: #fb923c;
+  --rel-seeds: #f9a8d4;
+  --rel-validates: #facc15;
+  --rel-aggregates: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Vue Flow overrides */
+.vue-flow {
+  background: var(--bg-base) !important;
+}
+.vue-flow__background {
+  background: var(--bg-base) !important;
+}
+.vue-flow__background pattern circle {
+  fill: var(--border) !important;
+}
+.vue-flow__controls {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.vue-flow__controls-button {
+  background: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border) !important;
+  fill: var(--text-secondary) !important;
+}
+.vue-flow__controls-button:hover {
+  background: var(--bg-hover) !important;
+}
+.vue-flow__minimap {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-enter-active, .modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+.modal-enter-from, .modal-leave-to {
+  opacity: 0;
+}
+.modal-enter-active .modal-box,
+.modal-leave-active .modal-box {
+  transition: transform 0.2s ease;
+}
+.modal-enter-from .modal-box {
+  transform: translateY(12px) scale(0.98);
+}
+.modal-leave-to .modal-box {
+  transform: translateY(8px) scale(0.98);
+}
